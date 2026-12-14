@@ -148,6 +148,32 @@ beforeEach(function () {
     })
 
     describe('check-coverage', () => {
+      it('honors --src when checking coverage with --all', () => {
+        const tempDirectory = '--temp-directory=tmp/check-coverage-src'
+        const collect = spawnSync(nodePath, [
+          c8Path,
+          tempDirectory,
+          nodePath,
+          require.resolve('./fixtures/multidir1/file1.js')
+        ])
+        collect.status.should.equal(0)
+
+        const args = [
+          c8Path,
+          'check-coverage',
+          tempDirectory,
+          '--all',
+          '--lines=100',
+          '--include=test/fixtures/multidir*/**/*.js',
+          '--exclude=**/*.ts'
+        ]
+        spawnSync(nodePath, args).status.should.equal(1)
+        spawnSync(nodePath, [
+          ...args,
+          '--src=test/fixtures/multidir1'
+        ]).status.should.equal(0)
+      })
+
       before(() => {
         spawnSync(nodePath, [
           c8Path,
