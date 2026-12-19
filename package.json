@@ -37,10 +37,11 @@
     "@istanbuljs/schema": "^0.1.3",
     "find-up": "^5.0.0",
     "foreground-child": "^3.1.1",
+    "glob": "^15.0.9",
     "istanbul-lib-coverage": "^3.2.0",
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.1.6",
-    "test-exclude": "^8.0.0",
+    "minimatch": "^11.0.19",
     "v8-to-istanbul": "^9.0.0",
     "yargs": "^18.0.0",
     "yargs-parser": "^21.1.1"
