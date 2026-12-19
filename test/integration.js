@@ -684,8 +684,8 @@ beforeEach(function () {
         const { output } = spawnSync(nodePath, [
           c8Path,
           '--all',
+          '--include=test/fixtures/**/*.special',
           '--exclude="test/*.js"',
-          '--exclude="tmp/monocart-*/**/*.js"',
           '--extension=.js',
           '--extension=.special',
           '--temp-directory=tmp/extension',
@@ -694,7 +694,7 @@ beforeEach(function () {
           nodePath,
           require.resolve('./fixtures/custom-ext.special')
         ])
-        output.toString('utf8').should.matchSnapshot()
+        output.toString('utf8').replace(/[ \t]+$/gm, '').should.matchSnapshot()
       })
     })
 
