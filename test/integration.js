@@ -1,6 +1,6 @@
 /* global describe, before, beforeEach, it */
 
-const { readFileSync } = require('fs')
+const { readFileSync, writeFileSync } = require('fs')
 const { resolve } = require('path')
 const { spawnSync } = require('child_process')
 const { statSync, rm } = require('fs')
@@ -158,6 +158,34 @@ beforeEach(function () {
         nodePath,
         require.resolve('./fixtures/normal')
         ])
+      })
+
+      it('checks the added lines of a patch without changing the other thresholds', () => {
+        const file = 'test/fixtures/normal.js'
+        const patch = 'tmp/changes.patch'
+        const header = [`diff --git a/${file} b/${file}`, `--- a/${file}`, `+++ b/${file}`]
+        const check = (...args) => spawnSync(nodePath, [
+          c8Path, 'check-coverage', '--temp-directory=tmp/check-coverage',
+          '--exclude="test/*.js"', '--lines=100', '--statements=0', '--branches=0',
+          `--merge-async=${mergeAsync}`, '--lines-from-diff', patch, ...args
+        ], { encoding: 'utf8' })
+
+        // Line 14 is uncovered, line 22 is covered. A context row must not count.
+        writeFileSync(patch, header.concat('@@ -13,1 +13,2 @@', ' ', '+function missed () {', '@@ -21,0 +22 @@', '+apple()').join('\r\n'))
+        const failing = check()
+        failing.status.should.equal(1)
+        failing.stderr.should.include('added lines (50%)')
+        check('--per-file').stderr.should.include('for test/fixtures/normal.js')
+
+        writeFileSync(patch, header.concat('@@ -21,0 +22 @@', '+apple()').join('\n'))
+        check().status.should.equal(0)
+        check('--per-file').status.should.equal(0)
+        check('--functions=100').stderr.should.include('Coverage for functions')
+
+        writeFileSync(patch, '')
+        check().stderr.should.include('No added lines matched')
+        writeFileSync(patch, 'not a patch')
+        check().status.should.equal(1)
       })
 
       it('exits with 0 if coverage within threshold', () => {

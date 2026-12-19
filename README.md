@@ -102,6 +102,26 @@ To check thresholds on a per-file basis run:
 c8 check-coverage --lines 95 --per-file
 ```
 
+To apply the lines threshold only to lines added or replaced in a Git patch,
+create the patch from the directory where you run c8:
+
+```sh
+git -c core.quotePath=false diff --relative --default-prefix --output=changes.patch HEAD
+c8 check-coverage --lines-from-diff changes.patch --lines 95
+```
+
+Use the same checkout that produced the coverage data. The example compares
+tracked files with HEAD. You can substitute a merge base for HEAD in CI.
+Use plain, uncolored Git patches with default path prefixes and unquoted
+file names. c8 matches new line numbers against the final coverage map, so
+excluded files and lines without coverage data do not count. Use `--all`
+when collecting coverage to include source files the tests never load.
+
+With `--per-file`, each file with matching added lines must meet the threshold.
+If no lines match, c8 warns and skips the lines check. Statements, branches,
+functions and the coverage report still cover the full selection. You can also
+use `--lines-from-diff` with `--check-coverage` when running tests.
+
 If you want to check for 100% coverage across all dimensions, use `--100`:
 
 ```sh

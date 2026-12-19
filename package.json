@@ -32,9 +32,13 @@
   ],
   "author": "Ben Coe <ben@npmjs.com>",
   "license": "ISC",
+  "bundledDependencies": [
+    "@mattbusel/throng-review"
+  ],
   "dependencies": {
     "@bcoe/v8-coverage": "^1.0.1",
     "@istanbuljs/schema": "^0.1.3",
+    "@mattbusel/throng-review": "git+https://github.com/Mattbusel/throng.git#fd6da3d9f99a845a6fd16a3b29255f2c13b6d314",
     "find-up": "^5.0.0",
     "foreground-child": "^3.1.1",
     "istanbul-lib-coverage": "^3.2.0",
