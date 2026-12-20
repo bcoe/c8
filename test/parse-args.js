@@ -87,6 +87,18 @@ describe('parse-args', () => {
     })
   })
 
+  describe('--100', () => {
+    it('sets all thresholds to 100 and enables check-coverage', () => {
+      const argv = buildYargs().parse(['node', 'c8', '--100', 'my-app'])
+      argv['100'].should.be.equal(true)
+      argv.checkCoverage.should.be.equal(true)
+      argv.branches.should.be.equal(100)
+      argv.functions.should.be.equal(100)
+      argv.lines.should.be.equal(100)
+      argv.statements.should.be.equal(100)
+    })
+  })
+
   describe('--merge-async', () => {
     it('should default to false', () => {
       const argv = buildYargs().parse(['node', 'c8'])

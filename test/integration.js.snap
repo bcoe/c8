@@ -156,7 +156,7 @@ hey
 ---------------------------------------|---------|----------|---------|---------|------------------------
 File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s      
 ---------------------------------------|---------|----------|---------|---------|------------------------
-All files                              |    3.18 |    12.24 |    6.38 |    3.18 |                        
+All files                              |    3.21 |    12.24 |    6.38 |    3.21 |                        
  c8                                    |       0 |        0 |       0 |       0 |                        
   index.js                             |       0 |        0 |       0 |       0 | 1                      
  c8/bin                                |       0 |        0 |       0 |       0 |                        
@@ -170,8 +170,8 @@ All files                              |    3.18 |    12.24 |    6.38 |    3.18 
   report.js                            |       0 |        0 |       0 |       0 | 1-542                  
   source-map-from-file.js              |       0 |        0 |       0 |       0 | 1-100                  
  c8/lib/commands                       |       0 |        0 |       0 |       0 |                        
-  check-coverage.js                    |       0 |        0 |       0 |       0 | 1-70                   
-  report.js                            |       0 |        0 |       0 |       0 | 1-44                   
+  check-coverage.js                    |       0 |        0 |       0 |       0 | 1-62                   
+  report.js                            |       0 |        0 |       0 |       0 | 1-36                   
  c8/test/fixtures                      |   29.08 |    35.29 |      20 |   29.08 |                        
   async.js                             |     100 |      100 |     100 |     100 |                        
   c8-ignore-next.js                    |   54.54 |        0 |       0 |   54.54 | 1,3-4,9,12,17-19,21-22 
@@ -522,7 +522,7 @@ hey
 ---------------------------------------|---------|----------|---------|---------|------------------------
 File                                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s      
 ---------------------------------------|---------|----------|---------|---------|------------------------
-All files                              |    3.18 |    12.24 |    6.38 |    3.18 |                        
+All files                              |    3.21 |    12.24 |    6.38 |    3.21 |                        
  c8                                    |       0 |        0 |       0 |       0 |                        
   index.js                             |       0 |        0 |       0 |       0 | 1                      
  c8/bin                                |       0 |        0 |       0 |       0 |                        
@@ -536,8 +536,8 @@ All files                              |    3.18 |    12.24 |    6.38 |    3.18 
   report.js                            |       0 |        0 |       0 |       0 | 1-542                  
   source-map-from-file.js              |       0 |        0 |       0 |       0 | 1-100                  
  c8/lib/commands                       |       0 |        0 |       0 |       0 |                        
-  check-coverage.js                    |       0 |        0 |       0 |       0 | 1-70                   
-  report.js                            |       0 |        0 |       0 |       0 | 1-44                   
+  check-coverage.js                    |       0 |        0 |       0 |       0 | 1-62                   
+  report.js                            |       0 |        0 |       0 |       0 | 1-36                   
  c8/test/fixtures                      |   29.08 |    35.29 |      20 |   29.08 |                        
   async.js                             |     100 |      100 |     100 |     100 |                        
   c8-ignore-next.js                    |   54.54 |        0 |       0 |   54.54 | 1,3-4,9,12,17-19,21-22 
@@ -882,6 +882,21 @@ All files  |   83.33 |    85.71 |      60 |   83.33 |
  normal.js |      75 |    66.66 |   33.33 |      75 | 14-16,18-20       
 -----------|---------|----------|---------|---------|-------------------
 ,"
+`;
+
+exports[`c8 mergeAsync report supports --100, when generating reports 1`] = `
+",-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+All files  |   83.33 |    85.71 |      60 |   83.33 |                   
+ async.js  |     100 |      100 |     100 |     100 |                   
+ normal.js |      75 |    66.66 |   33.33 |      75 | 14-16,18-20       
+-----------|---------|----------|---------|---------|-------------------
+,ERROR: Coverage for lines (83.33%) does not meet global threshold (100%)
+ERROR: Coverage for functions (60%) does not meet global threshold (100%)
+ERROR: Coverage for branches (85.71%) does not meet global threshold (100%)
+ERROR: Coverage for statements (83.33%) does not meet global threshold (100%)
+"
 `;
 
 exports[`c8 mergeAsync report supports --check-coverage, when generating reports 1`] = `
@@ -1280,6 +1295,21 @@ All files  |   83.33 |    85.71 |      60 |   83.33 |
  normal.js |      75 |    66.66 |   33.33 |      75 | 14-16,18-20       
 -----------|---------|----------|---------|---------|-------------------
 ,"
+`;
+
+exports[`c8 report supports --100, when generating reports 1`] = `
+",-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+All files  |   83.33 |    85.71 |      60 |   83.33 |                   
+ async.js  |     100 |      100 |     100 |     100 |                   
+ normal.js |      75 |    66.66 |   33.33 |      75 | 14-16,18-20       
+-----------|---------|----------|---------|---------|-------------------
+,ERROR: Coverage for lines (83.33%) does not meet global threshold (100%)
+ERROR: Coverage for functions (60%) does not meet global threshold (100%)
+ERROR: Coverage for branches (85.71%) does not meet global threshold (100%)
+ERROR: Coverage for statements (83.33%) does not meet global threshold (100%)
+"
 `;
 
 exports[`c8 report supports --check-coverage, when generating reports 1`] = `

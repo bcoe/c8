@@ -286,6 +286,20 @@ beforeEach(function () {
         status.should.equal(1)
         output.toString('utf8').should.matchSnapshot()
       })
+
+      it('supports --100, when generating reports', () => {
+        const { output, status } = spawnSync(nodePath, [
+          c8Path,
+          'report',
+          '--100',
+          '--exclude="test/*.js"',
+          '--temp-directory=./tmp/report',
+          '--clean=false',
+          `--merge-async=${mergeAsync}`
+        ])
+        status.should.equal(1)
+        output.toString('utf8').should.matchSnapshot()
+      })
     })
 
     describe('ESM Modules', () => {
