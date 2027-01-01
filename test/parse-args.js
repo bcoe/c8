@@ -63,6 +63,16 @@ describe('parse-args', () => {
       argv.lines.should.be.equal(100)
       argv.functions.should.be.equal(24)
     })
+    it('should resolve extends next to the discovered config before the working directory', () => {
+      const cwd = process.cwd()
+      try {
+        process.chdir(join(__dirname, 'fixtures/config/project/pkg'))
+        const argv = buildYargs().parse(['node', 'c8', 'my-app'])
+        argv.lines.should.be.equal(75)
+      } finally {
+        process.chdir(cwd)
+      }
+    })
     it('should allow relative path reports directories', () => {
       const argsArray = ['node', 'c8', '--lines', '100', '--reports-dir', './coverage_']
       const argv = buildYargs().parse(argsArray)
